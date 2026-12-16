@@ -1,0 +1,229 @@
+{
+  "$defs": {
+    "FieldValue": {
+      "properties": {
+        "raw": {
+          "default": "",
+          "title": "Raw",
+          "type": "string"
+        },
+        "second_read": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Second Read"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "method": {
+          "enum": [
+            "text",
+            "ocr",
+            "manual",
+            "simulation"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "page": {
+          "maximum": 6,
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "box": {
+          "anyOf": [
+            {
+              "maxItems": 4,
+              "minItems": 4,
+              "prefixItems": [
+                {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                },
+                {
+                  "maximum": 1,
+                  "minimum": 0,
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Upright normalized x0,y0,x1,y1. Origin at top left.",
+          "title": "Box"
+        },
+        "state": {
+          "default": "ok",
+          "enum": [
+            "ok",
+            "missing",
+            "unreadable",
+            "unparsed"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "review": {
+          "default": false,
+          "title": "Review",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "method",
+        "page"
+      ],
+      "title": "FieldValue",
+      "type": "object"
+    },
+    "Line": {
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/FieldValue"
+        },
+        "name": {
+          "$ref": "#/$defs/FieldValue"
+        },
+        "qty": {
+          "$ref": "#/$defs/FieldValue"
+        },
+        "price": {
+          "$ref": "#/$defs/FieldValue"
+        },
+        "amount": {
+          "$ref": "#/$defs/FieldValue"
+        }
+      },
+      "required": [
+        "code",
+        "name",
+        "qty",
+        "price",
+        "amount"
+      ],
+      "title": "Line",
+      "type": "object"
+    },
+    "Page": {
+      "properties": {
+        "width": {
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "title": "Height",
+          "type": "integer"
+        },
+        "rotation": {
+          "maximum": 270,
+          "minimum": 0,
+          "multipleOf": 90,
+          "title": "Rotation",
+          "type": "integer"
+        },
+        "engine": {
+          "title": "Engine",
+          "type": "string"
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "rotation",
+        "engine"
+      ],
+      "title": "Page",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "pages": {
+      "items": {
+        "$ref": "#/$defs/Page"
+      },
+      "title": "Pages",
+      "type": "array"
+    },
+    "vendor": {
+      "$ref": "#/$defs/FieldValue"
+    },
+    "number": {
+      "$ref": "#/$defs/FieldValue"
+    },
+    "date": {
+      "$ref": "#/$defs/FieldValue"
+    },
+    "currency": {
+      "$ref": "#/$defs/FieldValue"
+    },
+    "total": {
+      "$ref": "#/$defs/FieldValue"
+    },
+    "lines": {
+      "items": {
+        "$ref": "#/$defs/Line"
+      },
+      "title": "Lines",
+      "type": "array"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "pages",
+    "vendor",
+    "number",
+    "date",
+    "currency",
+    "total",
+    "lines"
+  ],
+  "title": "Invoice",
+  "type": "object"
+}

@@ -1,0 +1,126 @@
+{
+  "command": "python -m tests.verify",
+  "database": "docuflow_registry_b332f9a5",
+  "files": {
+    "D01": {
+      "id": "ef907276-ee50-4f65-95a2-184ee53a8e00",
+      "action": "approved",
+      "issues": []
+    },
+    "D02": {
+      "id": "fe0c5b22-8274-4a9d-8ee7-e48e6cb173b0",
+      "action": "approved",
+      "issues": []
+    },
+    "D03": {
+      "id": "f06651c5-3ac0-40ad-83d6-94baa7236be7",
+      "action": "clarify",
+      "issues": [
+        {
+          "path": "lines.1.price",
+          "reason": "Доставка дороже прайса на 500 ₽",
+          "actual": 230000,
+          "expected": 180000,
+          "delta": 50000
+        }
+      ]
+    },
+    "D04": {
+      "id": "f2e53194-f86c-4404-87dd-3cea66aa60b8",
+      "action": "approved",
+      "issues": []
+    },
+    "D05": {
+      "id": "a10757ea-6d67-451c-b86c-911faaa50830",
+      "action": "clarify",
+      "issues": [
+        {
+          "path": "total",
+          "reason": "Итог больше суммы строк на 500 ₽",
+          "actual": 1180000,
+          "expected": 1130000,
+          "delta": 50000
+        }
+      ]
+    },
+    "D06": {
+      "id": "bdefa646-9b23-4c98-8a8d-6da26aa83099",
+      "action": "clarify",
+      "issues": [
+        {
+          "path": "number",
+          "reason": "Номер · отсутствует",
+          "actual": null,
+          "expected": null,
+          "delta": null
+        }
+      ]
+    },
+    "D07": {
+      "id": "9acb1972-7963-4b8f-b164-846a3445feea",
+      "action": "clarify",
+      "issues": [
+        {
+          "path": "total",
+          "reason": "Итог · отсутствует",
+          "actual": null,
+          "expected": null,
+          "delta": null
+        }
+      ]
+    },
+    "D08": {
+      "id": "1847dc4c-6d1f-4dd9-a2a9-52b5472b020b",
+      "action": "clarify",
+      "issues": [
+        {
+          "path": "date",
+          "reason": "Дата · не читается",
+          "actual": null,
+          "expected": null,
+          "delta": null
+        }
+      ]
+    },
+    "D09": {
+      "action": "exact",
+      "id": "fe0c5b22-8274-4a9d-8ee7-e48e6cb173b0"
+    },
+    "D10": {
+      "id": "f5c5397b-abe6-42f6-abf1-c216126121c0",
+      "action": "duplicate",
+      "issues": [
+        {
+          "path": "number",
+          "reason": "Возможный дубль по реквизитам"
+        }
+      ]
+    },
+    "D11": {
+      "id": "eafd7f81-e189-4710-ad96-8c25410d2b52",
+      "action": "approved",
+      "issues": []
+    },
+    "D12": {
+      "id": "be8f14f6-d217-4753-bdf2-dce547dfbb9c",
+      "action": "clarify",
+      "issues": [
+        {
+          "path": "lines.1.price",
+          "reason": "Светильник · нет согласованной цены",
+          "actual": 120000,
+          "expected": null,
+          "delta": null
+        }
+      ]
+    }
+  },
+  "excel": {
+    "invoice_rows": 4,
+    "line_rows": 10,
+    "invoice_cents": 3297650,
+    "line_cents": 3297650,
+    "typed_and_linked": true
+  },
+  "seconds": 14.01
+}
