@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f3">
+  <title>DocuFlow · Контроль счетов поставщиков до оплаты</title>
+  <meta name="description" content="Видеопрезентация DocuFlow. Как финансовая служба проверяет счета по оригиналу и согласованным ценам, обрабатывает расхождения и формирует реестр.">
+  <meta property="og:title" content="DocuFlow · Контроль счетов поставщиков до оплаты">
+  <meta property="og:description" content="Два отклонения на 500 ₽ с разными основаниями для решения бухгалтера. Видеопрезентация за 48 секунд.">
+  <meta property="og:image" content="https://spacepchel.github.io/DocuFlow/poster.jpg">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="film.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">DocuFlow</a>
+    <nav aria-label="Материалы">
+      <a class="secondary" href="https://github.com/SpacePchel/DocuFlow/releases/download/v1.1.0/DocuFlow-Funk.mp4">Скачать MP4</a>
+      <a class="open" href="https://github.com/SpacePchel/DocuFlow#readme">Кейс на GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <section aria-label="Видеопрезентация">
+      <div class="screen">
+        <video playsinline preload="metadata" controls poster="poster.jpg" aria-label="Откуда лишние 500 рублей? Музыка без речи. Все пояснения даны на экране." src="DocuFlow.mp4"></video>
+        <button id="play" hidden aria-label="Смотреть презентацию со звуком">
+          <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path fill="currentColor" d="M8 3Q8 1 11 3L27 13Q30 15 27 17L11 27Q8 29 8 26Z"/></svg>
+        </button>
+      </div>
+      <aside aria-label="Содержание презентации">
+        <div class="line"><strong>Содержание</strong><span>00:48</span></div>
+        <div id="parts">
+          <a href="DocuFlow.mp4#t=0" data-t="0" aria-current="true"><span>00:00</span>Причины расхождений</a>
+          <a href="DocuFlow.mp4#t=7.83" data-t="7.83"><span>00:08</span>Сверка с оригиналом</a>
+          <a href="DocuFlow.mp4#t=17.93" data-t="17.93"><span>00:18</span>Контроль тарифов</a>
+          <a href="DocuFlow.mp4#t=28" data-t="28"><span>00:28</span>Выявление дубликатов</a>
+          <a href="DocuFlow.mp4#t=32" data-t="32"><span>00:32</span>Формирование реестра</a>
+          <a href="DocuFlow.mp4#t=38.28" data-t="38.28"><span>00:38</span>Обмен данными</a>
+        </div>
+      </aside>
+    </section>
+    <article>
+      <p class="label">Финансовый контроль &nbsp; / &nbsp; Пилотная версия</p>
+      <h1>Проверка счетов поставщиков до&nbsp;оплаты</h1>
+      <p>У двух счетов за аренду оборудования одинаковое отклонение в 500 ₽. В первом случае бухгалтер восстанавливает сумму по скану, во втором фиксирует расхождение с согласованным тарифом на доставку. В реестр поступает только подтверждённый счёт.</p>
+      <p class="note">В демонстрации использованы синтетические документы. Ошибка распознавания смоделирована. Внешние подключения по умолчанию отключены.</p>
+      <a class="file" href="https://github.com/SpacePchel/DocuFlow/releases/download/v1.1.0/DocuFlow-win64.zip">Скачать проект для Windows x64 <span aria-hidden="true">↓</span></a>
+    </article>
+    <noscript><p>Для навигации по разделам используйте элементы управления плеером.</p></noscript>
+  </main>
+  <footer>
+    <div>Владимир Федорченко &nbsp; · &nbsp; <a href="https://github.com/SpacePchel">GitHub</a></div>
+    <div><a href="https://freemusicarchive.org/music/John_Bartmann/sounds-like-a-dad-band/uncle-funkster/">Uncle Funkster</a> · Версия для ролика, 48 с<br>
+    Music by John Bartmann <a href="https://youtube.com/johnbartmannmusic">https://youtube.com/johnbartmannmusic</a> is licensed as <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0</a></div>
+  </footer>
+  <script src="film.js"></script>
+</body>
+</html>
